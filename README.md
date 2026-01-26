@@ -1,38 +1,42 @@
 # Patient Management System API
 
-A RESTful API built with **FastAPI** and **Pydantic** for managing patient health records.
+A **FastAPI + Pydantic** project for managing patient health records with CRUD operations, automatic BMI/health verdict, and sorting.
 
-## Features
+## Highlights
 
-- CRUD operations (Create, Read, Update, Delete)
-- Automatic BMI calculation and health verdict
-- Sort patients by weight, height, or BMI
-- Pydantic validation for all inputs
+- **CRUD**: Create / Read / Update / Delete patients
+- **Computed health fields**: BMI + verdict (Underweight / Normal / Overweight / Obese)
+- **Sorting**: by `weight`, `height`, or `bmi`
+- **Validation**: Pydantic models for clean request handling
+- **Storage**: JSON file (`patients.json`) for learning/demo
 
-## Installation
+## Quick Start (Windows)
 
 ```bash
-# Create virtual environment
 python -m venv myvenv
-
-# Activate (Windows)
-myvenv\Scripts\activate
-
-# Install dependencies
+myvenv/Scripts/activate
 pip install fastapi uvicorn pydantic
 ```
 
-## Run the Server
+## Run
+
+**Run the learning app (`api1.py`)**
+
+```bash
+uvicorn api1:app --reload
+```
+
+**Run the main Patient API (`main.py`)**
 
 ```bash
 uvicorn main:app --reload
 ```
 
-API available at: `http://127.0.0.1:8000`
+Open:
+- **API**: `http://127.0.0.1:8000`
+- **Swagger UI**: `http://127.0.0.1:8000/docs`
 
-Swagger docs: `http://127.0.0.1:8000/docs`
-
-## API Endpoints
+## API Endpoints (main)
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -41,8 +45,37 @@ Swagger docs: `http://127.0.0.1:8000/docs`
 | GET | `/patients/{id}` | Get patient by ID |
 | GET | `/sort?sort-by=weight&order=asc` | Sort patients |
 | POST | `/create` | Create new patient |
-| PUT | `/update/{id}` | Update patient |
+| PUT | `/update/{id}` | Update patient (partial update supported) |
 | DELETE | `/delete/{id}` | Delete patient |
+
+## Example Requests
+
+**Sort by BMI (descending)**
+
+```text
+GET /sort?sort-by=bmi&order=desc
+```
+
+**Create a patient**
+
+```json
+{
+  "id": "P007",
+  "name": "John Doe",
+  "city": "New York",
+  "age": 30,
+  "gender": "male",
+  "height": 1.75,
+  "weight": 70
+}
+```
+
+## Project Structure
+
+- `main.py`: Patient Management API (CRUD + sorting)
+- `api1.py`: First FastAPI practice app
+- `patients.json`: Data store
+- `pydantic_Indepth.py`, `nested_models.py`, `Learn-Pydantic.py`: Pydantic learning files
 
 ## Tech Stack
 
